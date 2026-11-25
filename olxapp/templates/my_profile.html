@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile</title>
+</head>
+
+<body>
+
+    <h2>My Profile</h2>
+
+    <p><b>Username:</b> {{ user.username }}</p>
+
+    <p><b>First Name:</b> {{ user.first_name }}</p>
+
+    <p><b>Last Name:</b> {{ user.last_name }}</p>
+
+    <p><b>Email:</b> {{ user.email }}</p>
+
+    <p><b>Phone:</b> {{ profile.phone }}</p>
+
+    <p><b>Address:</b> {{ profile.address }}</p>
+    {% if profile.image %}
+    <p><b>Image:</b><br><img src="{{ profile.image.url }}" alt="Profile Image" width="150"></p>
+{% else %}
+    <p><b>Image:</b> No image uploaded</p>
+{% endif %}
+    <a href="{% url 'edit_profile' %}">
+        Edit Profile
+    </a>
+
+    <br><br>
+
+    <a href="{% url 'delete_profile' %}">
+        Delete Profile
+    </a>
+
+    <br><br>
+
+    <a href="{% url 'home' %}">
+        Back to Home
+    </a>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OlX Login</title>
+</head>
+<body>
+    <h2>Explore...</h2>
+    <h3>Login</h3>
+
+    <form action="/login/" method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="username"
+               placeholder="Enter username" required>
+        <br><br>
+
+        <input type="password" name="ps1"
+               placeholder="Enter password" required>
+        <br><br>
+
+        <input type="submit" value="Login">
+        <p>{{ er }}</p>
+    </form>
+
+    <p>{{ msg }}</p>
+
+    <a href="/register/">Register here</a>
+    <a href="/usedcar/">Select ur car here</a>
+</body>
+</html>

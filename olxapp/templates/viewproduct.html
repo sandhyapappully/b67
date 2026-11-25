@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Products</title>
+</head>
+<body>
+    <h2>User Products</h2>
+
+    {% for item in pro %}
+        <div>
+            {% if item.image %}
+                <img src="{{ item.image.url }}" width="150"><br>
+            {% endif %}
+            <h3>{{ item.name }} - ₹{{ item.price }}</h3>
+            <p>Location: {{ item.location }} | Phone: {{ item.Mobile_no }}</p>
+            <p>{{ item.description }}</p>
+            <hr>
+        </div>
+    {% endfor %}
+    <p>
+    Uploaded by:
+
+    <a href="{% url 'user_profile' i.user.username %}">
+        @{{ i.user.username }}
+    </a>
+
+</p>
+
+    <a href="/home/">Back to Home</a>
+</body>
+</html>

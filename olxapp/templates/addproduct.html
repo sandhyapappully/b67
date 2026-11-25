@@ -1,0 +1,104 @@
+{% load widget_tweaks %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            padding: 30px;
+        }
+        body {
+            background-image: url("{% static 'images/addproduct.jpg' %}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        form {
+            background: #ffffff;
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        input[type="file"] {
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            background-color: #28a745;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <form method="post" enctype="multipart/form-data">
+        {%csrf_token %}
+        <label>Category</label>
+        {% render_field fm.category class="form-control" %}
+        <label>Username</label>
+        {% render_field fm.user placeholder="Enter user name" %}
+
+        <label>Product Name</label>
+        {% render_field fm.name placeholder="Enter product name" %}
+
+        <label>Price</label>
+        {% render_field fm.price placeholder="Enter price" %}
+
+        <label>Description</label>
+        {% render_field fm.description placeholder="Enter description" %}
+
+        <label>Product Image</label>
+        {% render_field fm.image %}
+         <label>Location</label>
+        {% render_field fm.location %}
+         <label>Mobile_no</label>
+        {% render_field fm.Mobile_no%}
+
+
+
+        <input type="submit" value="Add Product">
+
+
+
+    </form>
+</body>
+</html>

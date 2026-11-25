@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+</head>
+<body>
+    <h2>Registration Form</h2>
+
+    <form action="/register/" method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="uname" placeholder="Enter your username" required><br><br>
+
+        <input type="text" name="fname" placeholder="Enter your first name" required><br><br>
+
+        <input type="text" name="lname" placeholder="Enter your last name" required><br><br>
+
+        <input type="email" name="em" placeholder="Enter email" required><br><br>
+
+        <input type="password" name="ps1" placeholder="Enter password" required><br><br>
+
+        <input type="password" name="ps2" placeholder="Enter password again" required><br><br>
+
+        <input type="submit" value="Register">
+    </form>
+
+    <p>{{ er }}</p>
+</body>
+</html>

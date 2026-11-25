@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recently Viewed Cars</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #f4f4f4;
+        }
+
+        .car-card {
+            background: white;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <h2>Recently Viewed Cars</h2>
+
+    <a href="{% url 'home' %}" class="btn btn-dark mb-3">
+        Back to Home
+    </a>
+
+    <div class="row">
+
+        {% for i in products %}
+
+            <div class="col-md-4">
+
+                <div class="car-card">
+
+                    {% if i.image %}
+                        <img src="{{ i.image.url }}" alt="{{ i.name }}">
+                    {% else %}
+                        <p>No image available</p>
+                    {% endif %}
+
+                    <h5 class="mt-2">{{ i.name }}</h5>
+
+                    <p>Price: ₹ {{ i.price }}</p>
+
+                    <a href="{% url 'cardetail' i.id %}"
+                       class="btn btn-primary">
+                        View Details
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>You have not viewed any cars yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
